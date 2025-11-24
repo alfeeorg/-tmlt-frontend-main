@@ -1,0 +1,132 @@
+.catalog {
+    &-menu {
+        height: 100%;
+        &__wrap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 1;
+            z-index: 30;
+            transition: $animation-fast;
+            border-top: 1px solid $gray500;
+        }
+        &__left {
+            width: 100%;
+            max-width: calc((100% - 1442px)/ 2 + 296px);
+            background: $gray400;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            &_link {
+                padding: 15px 20px 15px 40px;
+                width: 100%;
+                max-width: 296px;
+                background: $gray400;
+                a {
+                    transition: $animation-fast;
+                    span{
+                        transition: $animation-fast;
+                    }
+                    svg {
+                        color: $gray600;
+                        transition: $animation-fast;
+                    }
+                    &:hover,
+                    &.active {
+                        span{
+                            color: $primary;
+                            transition: $animation-fast;
+                        }
+                        svg {
+                            color: $primary;
+                            transition: $animation-fast;
+                        }
+                    }
+                }
+            }
+            &_list {
+                width: 100%;
+                max-width: 296px;
+                background: $gray400;
+                overflow: auto;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+                &::-webkit-scrollbar {
+                    width: 0;
+                    height: 0;
+                }
+            }
+            &_item {
+                padding: 10px 20px 10px 40px;
+                background: transparent;
+                border: none;
+                transition: $animation-fast;
+                span{
+                    transition: $animation-fast;
+                }
+                svg {
+                    color: $gray600;
+                    transition: $animation-fast;
+                }
+                &:hover,
+                &.active {
+                    background-color: $gray500;
+                    span{
+                        color: $primary;
+                        transition: $animation-fast;
+                    }
+                    svg {
+                        color: $primary;
+                        transition: $animation-fast;
+                    }
+                }
+            }
+        }
+        &__right {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            padding-right: calc((100% - 1360px)/ 2);
+            background: $gray200;
+        }
+        &__subcategories {
+            &_wrap {
+                width: 100%;
+                height: 100%;
+                position: relative;
+                overflow: hidden;
+            }
+            width: 100%;
+            height: 0;
+            padding: 40px 0 40px 40px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            visibility: hidden;
+            opacity: 0;
+            transition: $animation-fast;
+            overflow: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            &::-webkit-scrollbar {
+                width: 0;
+                height: 0;
+            }
+            &.active {
+                height: 100%;
+                visibility: visible;
+                opacity: 1;
+                transition: $animation-fast;
+            }
+            &_list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(200px,308px));
+                gap: 40px 12px;
+            }
+            .router-link-active {
+                color: $primary;
+            }
+        }
+    }
+}

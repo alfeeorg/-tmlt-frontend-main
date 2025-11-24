@@ -1,0 +1,60 @@
+@mixin radio {
+    .radio {
+        display: block;
+        position: relative;
+        margin-bottom: 16px;
+        cursor: pointer;
+        input {
+            position: absolute;
+            z-index: -1;
+            opacity: 0;
+        }
+        &-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 16px;
+            width: 16px;
+            background: $gray200;
+            border: 2px solid $gray500;
+            border-radius: 14px;
+            &:after {
+                content: '';
+                position: absolute;
+                display: none;
+                left: 3px;
+                top: 3px;
+                height: 6px;
+                width: 6px;
+                border-radius: 50%;
+                background: $gray200;
+            }
+        }
+    }
+    .radio:hover input ~ .radio-indicator,
+    .radio input:focus ~ .radio-indicator {
+        background: $gray200;
+        border: 2px solid rgba(0, 107, 232, 0.4);
+        &:before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            height: 6px;
+            width: 6px;
+            border-radius: 50%;
+            background: rgba(0, 107, 232, 0.4);
+        }
+    }
+    .radio input:checked ~ .radio-indicator {
+        background: $primary;
+        border: 2px solid $primary;
+    }
+    .radio input:checked ~ .radio-indicator:after {
+        display: block;
+    }
+    .radio input:disabled ~ .radio-indicator {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+}

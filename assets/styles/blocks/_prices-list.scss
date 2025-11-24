@@ -1,0 +1,40 @@
+.prices {
+    &-categories {
+        &__wrap {
+            @media screen and (max-width: $mobile) {
+                .container {
+                    padding: 0;
+                }
+            }
+        }
+        &__block {
+            width: 100%;
+            max-width: 670px;
+        }
+        &__list {
+            &_item {
+                &:nth-child(2n) {
+                    background: $gray400;
+                }
+            }
+        }
+    }
+    &-products {
+        width: 100%;
+        max-width: 1104px;
+        &__wrap {
+            @media screen and (max-width: $mobile) {
+                .container {
+                    padding: 0;
+                }
+            }
+        }
+        &__list {
+            &_item {
+                &:nth-child(2n) {
+                    background: $gray400;
+                }
+            }
+        }
+    }
+}

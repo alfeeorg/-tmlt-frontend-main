@@ -1,0 +1,24 @@
+@import '_vars.scss';
+
+// Определяем переменные для всех цветов
+$transitions: (
+    'fast': $animation-fast,
+    'smooth': $animation-smooth,
+    'slow': $animation-slow,
+);
+
+// Создаем миксин с именем color
+@mixin transition($name) {
+    transition: map-get($transitions, $name);
+}
+
+// Создаем классы для всех цветов
+@each $name, $value in $transitions {
+    // Добавляем классы для основного цвета
+    .anim-#{$name} {
+        @include transition(#{$name});
+        &:hover {
+            @include transition(#{$name});
+        }
+    }
+}

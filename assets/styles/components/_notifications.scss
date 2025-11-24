@@ -1,0 +1,35 @@
+.vue-notification {
+    position: relative;
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    background: #E5F0FD !important;
+    padding: 12px 24px 12px 32px !important;
+    border-radius: 8px;
+    @include szBodyS;
+    color: $primary !important;
+    border: none !important;
+    &::after {
+        content: '';
+        position: absolute;
+        left: 24px;
+        height: 16px;
+        display: block;
+        border-radius: 100%;
+    }
+    &.success {
+        &::after {
+            border: 1px solid $green !important;
+        }
+    }
+    &.warn {
+        &::after {
+            border: 1px solid $yellow !important;
+        }
+    }
+    &.error {
+        &::after {
+            border: 1px solid $error3 !important;
+        }
+    }
+}

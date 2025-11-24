@@ -1,0 +1,52 @@
+.footer {
+    &-lite {
+        &__wrap {
+            @media screen and (max-width: $mobile) {
+                padding: 0 24px;
+                .container {
+                    padding: 0;
+                }
+            }
+        }
+    }
+    &-logo {
+        a {
+            display: block;
+            min-width: 36px;
+            max-width: 36px;
+            height: 50px;
+        }
+    }
+    &-center {
+        gap: 20px;
+        ul {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            list-style-type: none;
+        }
+    }
+    &-column {
+        width: 100%;
+        max-width: 300px;
+        &:last-child {
+            max-width: 400px;
+        }
+        &__title {
+            line-height: 150%;
+        }
+    }
+    &-nav,
+    &-bottom,
+    &-lite__nav {
+        a {
+            transition: $animation-fast;
+            &.router-link-active {
+                opacity: 1;
+                color: $primary;
+                transition: $animation-fast;
+            }
+        }
+    }
+}

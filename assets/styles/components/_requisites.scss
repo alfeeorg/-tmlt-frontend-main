@@ -1,0 +1,23 @@
+.requisites {
+    &-item {
+        transition: $animation-fast;
+        &__copy {
+            opacity: 0;
+            transition: $animation-fast;
+        }
+        &:hover {
+            cursor: pointer;
+            * {
+                cursor: pointer;
+            }
+            .requisites-item__copy {
+                opacity: 1;
+                transition: $animation-fast;
+            }
+        }
+        &:active {
+            background-color: rgba($primary-secondary, .9);
+            transition: $animation-fast;
+        }
+    }
+}

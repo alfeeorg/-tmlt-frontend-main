@@ -1,0 +1,94 @@
+@import '_vars.scss';
+
+// Определяем переменные для всех цветов
+$colors: (
+    'none': transparent,
+    'black': $black,
+    'black2': $black2,
+    'yellow': $yellow,
+    'green': $green,
+    'loadmore': $loadmore,
+    'primary': $primary,
+    'primary-secondary': $primary-secondary,
+    'primary-hover': $primary-hover,
+    'gray900': $gray900,
+    'gray800': $gray800,
+    'gray700': $gray700,
+    'gray600': $gray600,
+    'gray550': $gray550,
+    'gray500': $gray500,
+    'gray400': $gray400,
+    'gray300': $gray300,
+    'gray200': $gray200,
+    'error1': $error1,
+    'error2': $error2,
+    'error3': $error3,
+);
+
+// Создаем миксин с именем color
+@mixin color($name) {
+    color: map-get($colors, $name);
+}
+
+// Создаем классы для всех цветов
+@each $name, $value in $colors {
+    // Добавляем классы для основного цвета
+    .color-#{$name} {
+        @include color(#{$name});
+    }
+    // Добавляем классы для фонового цвета hover
+    .color-hover-#{$name} {
+        &:hover {
+            color: map-get($colors, $name);
+        }
+    }
+    // Добавляем классы для фонового цвета
+    .bg-color-#{$name} {
+        background-color: map-get($colors, $name);
+    }
+    // Добавляем классы для фонового цвета hover
+    .bg-color-hover-#{$name} {
+        &:hover {
+            background-color: map-get($colors, $name);
+        }
+    }
+    // Добавляем классы для цвета border
+    .border-color-#{$name} {
+        border-color: map-get($colors, $name);
+    }
+    // Добавляем классы для цвета border
+    .border-color-hover-#{$name} {
+        &:hover {
+            border-color: map-get($colors, $name);
+        }
+    }
+    @each $breakpoint, $width in $breakpoints {
+        $query: 'max';
+        @media screen and (#{$query}-width: $width) {
+            .#{$breakpoint}-color-#{$name} {
+                @include color(#{$name});
+            }
+            .#{$breakpoint}-color-hover-#{$name} {
+                &:hover {
+                    color: map-get($colors, $name);
+                }
+            }
+            .#{$breakpoint}-bg-color-#{$name} {
+                background-color: map-get($colors, $name);
+            }
+            .#{$breakpoint}-bg-color-hover-#{$name} {
+                &:hover {
+                    background-color: map-get($colors, $name);
+                }
+            }
+            .#{$breakpoint}-border-color-#{$name} {
+                border-color: map-get($colors, $name);
+            }
+            .#{$breakpoint}-border-color-hover-#{$name} {
+                &:hover {
+                    border-color: map-get($colors, $name);
+                }
+            }
+        }
+    }
+}

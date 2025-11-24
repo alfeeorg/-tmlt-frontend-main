@@ -1,0 +1,15 @@
+@import '@/assets/styles/mixins/_vars.scss';
+
+.auth {
+    width: 100%;
+    max-width: 380px;
+    &-wrap {
+        height: 100vh;
+    }
+    form {
+        @include input;
+        input {
+            outline: none !important;
+        }
+    }
+}

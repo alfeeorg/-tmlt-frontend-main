@@ -1,0 +1,291 @@
+@import '_vars.scss';
+
+// Миксины заголовков и текста 
+// Основной заголовок в интерфейсе. Используется один раз на сущность
+@mixin szTitleH1 {
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 112%;
+    letter-spacing: 0%;
+}
+@mixin szTitleH1-regular {
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 112%;
+    letter-spacing: 0%;
+}
+
+// Крупный заголовок второго уровня
+@mixin szTitleH2 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 114%;
+    letter-spacing: 0%;
+}
+@mixin szTitleH2-regular {
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 114%;
+    letter-spacing: 0%;
+}
+
+// Призван создавать иерархию на макете, отображается в текстах описаниях.
+@mixin szTitleH3 {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 117%;
+    letter-spacing: 0%;
+}
+@mixin szTitleH3-regular {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 117%;
+    letter-spacing: 0%;
+}
+
+// Призван создавать иерархию на макете, отображается в текстах описаниях.
+@mixin szTitleH4 {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+}
+@mixin szTitleH4-regular {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+}
+
+// Призван создавать иерархию на макете, отображается в текстах описаниях.
+@mixin szTitleH5 {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 125%;
+    letter-spacing: 0%;
+}
+@mixin szTitleH5-regular {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 125%;
+    letter-spacing: 0%;
+}
+
+// Основной стиль текста. Используется как для массивов текста, так и для текста инпутов
+@mixin szBodyM {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 143%;
+    letter-spacing: 0%;
+}
+
+// Второстестенный текст. Используется для хлебных крошек, пагинации и лейблов инпутов
+@mixin szBodyS {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 133%;
+    letter-spacing: 0%;
+}
+
+// Текст для подсказок, характеристик на мобильной версии и подписей
+@mixin szBodyXS {
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 140%;
+    letter-spacing: 0%;
+}
+
+// Генерация классов для заголовков h1-h5
+// Определяем переменные для всех вариаций заголовков
+$heading-sizes: (
+  '1': (font-weight: 600, font-size: 32px, line-height: 112%),
+  '2': (font-weight: 600, font-size: 28px, line-height: 114%),
+  '3': (font-weight: 600, font-size: 24px, line-height: 117%),
+  '4': (font-weight: 600, font-size: 20px, line-height: 120%),
+  '5': (font-weight: 600, font-size: 16px, line-height: 125%),
+);
+
+// Создаем миксин с именем heading
+@mixin heading($size) {
+  font-size: map-get(map-get($heading-sizes, $size), font-size);
+  font-weight: map-get(map-get($heading-sizes, $size), font-weight);
+  line-height: map-get(map-get($heading-sizes, $size), line-height);
+}
+
+// Создаем классы для всех вариаций заголовков
+@each $size, $value in $heading-sizes {  
+  // Добавляем классы для заголовков жирного начертания
+  .title-h#{$size} {
+    @include heading(#{$size});
+    letter-spacing: 0%;
+  }
+  // Добавляем классы для заголовков обычного начертания
+  .title-h#{$size}--regular {
+    @include heading(#{$size});
+    font-weight: 500;
+    letter-spacing: 0%;
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @each $size, $value in $heading-sizes {
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-title-h#{$size} {
+        @include heading(#{$size});
+        letter-spacing: 0%;
+      }
+      .#{$breakpoint}-title-h#{$size}--regular {
+        @include heading(#{$size});
+        font-weight: 500;
+        letter-spacing: 0%;
+      }
+    }
+  }
+}
+
+// Генерация классов для текста
+// Определяем переменные для всех вариаций текста
+$text-sizes: (
+  'm': (font-weight: 500, font-size: 14px, line-height: 143%),
+  's': (font-weight: 500, font-size: 12px, line-height: 133%),
+  'xs': (font-weight: 500, font-size: 10px, line-height: 140%),
+);
+
+// Создаем миксин с именем text
+@mixin text($size) {
+  font-size: map-get(map-get($text-sizes, $size), font-size);
+  font-weight: map-get(map-get($text-sizes, $size), font-weight);
+  line-height: map-get(map-get($text-sizes, $size), line-height);
+}
+
+// Создаем классы для всех вариаций текста
+@each $size, $value in $text-sizes {
+  // Добавляем классы для текста обычного начертания
+  .text-#{$size} {
+    @include text(#{$size});
+    letter-spacing: 0;
+  }
+  // Добавляем классы для текста жирного начертания
+  .text-#{$size}--bold {
+    @include text(#{$size});
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @each $size, $value in $text-sizes {
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-text-#{$size} {
+        @include text(#{$size});
+        letter-spacing: 0;
+      }
+      .#{$breakpoint}-text-#{$size}--bold {
+        @include text(#{$size});
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+    }
+  }
+}
+
+
+// Генерация классов жирности для текста
+// Определяем переменные для всех вариаций жирности текста
+$text-weights: (
+  '500': (font-weight: 500),
+  '600': (font-weight: 600),
+  '700': (font-weight: 700),
+);
+
+// Создаем миксин с именем weight
+@mixin weight($size) {
+  font-weight: map-get(map-get($text-weights, $size), font-weight);
+}
+
+// Создаем классы для всех вариаций жирности текста
+@each $size, $value in $text-weights {  
+  .fw-#{$size} {
+    @include weight(#{$size});
+  }
+}
+
+
+// Генерация классов прозрачности
+// Определяем переменные для всех вариаций прозрачности
+$opacity-values: (
+  '1': (opacity: .1),
+  '2': (opacity: .2),
+  '3': (opacity: .3),
+  '4': (opacity: .4),
+  '5': (opacity: .5),
+  '6': (opacity: .6),
+  '7': (opacity: .7),
+  '8': (opacity: .8),
+  '9': (opacity: .9),
+  '10': (opacity: 1),
+);
+
+// Создаем миксин с именем opacity
+@mixin opacity($size) {
+  opacity: map-get(map-get($opacity-values, $size), opacity);
+}
+
+// Создаем классы для всех вариаций прозрачности
+@each $size, $value in $opacity-values {
+  .opacity-#{$size} {
+    @include opacity(#{$size});
+  }
+  .opacity-hover-#{$size} {
+    &:hover {
+      @include opacity(#{$size});
+    }
+  }
+}
+
+// Классы для white-space
+.pre {
+  white-space: pre;
+}
+
+// Классы для позиционирования текста
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.text-right {
+  text-align: right;
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @media screen and (#{$query}-width: $width) {
+    .#{$breakpoint}-text-center {
+      text-align: center;
+    }
+    .#{$breakpoint}-text-left {
+      text-align: left;
+    }
+    .#{$breakpoint}-text-right {
+      text-align: right;
+    }
+  }
+}
+
+
+// Класс для удаления list-style у ul
+.lstn {
+  list-style-type: none;
+}
+
+// Класс для курсора
+.cup {
+  cursor: pointer;
+}
+.cud {
+  cursor: default !important;
+}
+.cut {
+  cursor: text;
+}

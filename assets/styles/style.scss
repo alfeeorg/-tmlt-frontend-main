@@ -1,0 +1,46 @@
+@import 'mixins/_mixin-button.scss';
+@import 'mixins/_mixin-checkbox.scss';
+@import 'mixins/_mixin-color.scss';
+@import 'mixins/_mixin-counter.scss';
+@import 'mixins/_mixin-display.scss';
+@import 'mixins/_mixin-fontface.scss';
+@import 'mixins/_mixin-icon.scss';
+@import 'mixins/_mixin-input.scss';
+@import 'mixins/_mixin-radio.scss';
+@import 'mixins/_mixin-select.scss';
+@import 'mixins/_mixin-text.scss';
+@import 'mixins/_mixin-transition.scss';
+@import 'mixins/_vars.scss';
+
+@import '_fonts.scss';
+
+@import 'components/_breadcrumbs.scss';
+@import 'components/_requisites.scss';
+@import 'components/_search.scss';
+@import 'components/_notifications.scss';
+
+@import 'parts/_footer.scss';
+@import 'parts/_header.scss';
+@import 'parts/_modals.scss';
+
+@import 'blocks/_callback-form.scss';
+@import 'blocks/_catalog-menu.scss';
+@import 'blocks/_catalog-top.scss';
+@import 'blocks/_catalog.scss';
+@import 'blocks/_common-description.scss';
+@import 'blocks/_common-faq.scss';
+@import 'blocks/_common-form.scss';
+@import 'blocks/_prices-list.scss';
+@import 'blocks/_products-recommend.scss';
+
+@import 'pages/_cart.scss';
+@import 'pages/_checkout.scss';
+@import 'pages/_home.scss';
+@import 'pages/_auth.scss';
+@import 'pages/_account.scss';
+@import 'pages/_product.scss';
+@import 'pages/_products.scss';
+@import 'pages/_static.scss';
+@import 'pages/_thankyou.scss';
+@import 'pages/_error.scss';
+@import 'pages/_ui.scss';

@@ -1,0 +1,142 @@
+%max-checkout-content {
+    width: 100%;
+    max-width: 792px;
+}
+%max-checkout-totals {
+    width: 100%;
+    max-width: 348px;
+    @media screen and (max-width: $laptopS) {
+        max-width: 300px;
+    }
+    @media screen and (max-width: $tabletS) {
+        max-width: 100%;
+    }
+}
+.checkout {
+    &-wrap {
+        @media screen and (max-width: $tabletS) {
+            .container {
+                padding: 0;
+            }
+        }
+    }
+    &-pagetitle {
+        @extend %max-checkout-content;
+    }
+    &-list {
+        @extend %max-checkout-content;
+    }
+    &-totals {
+        @extend %max-checkout-totals;
+        position: sticky;
+        top: 40px;
+    }
+    &-delivery {
+        &__tabs {
+            @media screen and (max-width: $mobile) {
+                width: 100%;
+            }
+            &_item {
+                height: 44px;
+                position: relative;
+                width: 50%;
+                min-width: 204px;
+                background: transparent;
+                color: $gray700;
+                @media screen and (max-width: $mobile) {
+                    width: 50%;
+                    min-width: 0;
+                }
+                span {
+                    z-index: 5;
+                    line-height: 1;
+                    @media screen and (max-width: $mobile) {
+                        white-space: pre;
+                    }
+                }
+                &::before {
+                    content: '';
+                    position: absolute;
+                    height: 100%;
+                    width: 100%;
+                    display: block;
+                    background: $gray200;
+                    border-radius: 8px;
+                    transition: 1s;
+                }
+                &:first-child {
+                    &::before {
+                        right: -100%;
+                        transition: 1s;
+                        @media screen and (max-width: $mobile) {
+                            right: -100%;
+                        }
+                    }
+                    &.active {
+                        &::before {
+                            left: 0;
+                            transition: 1s;
+                        }
+                    }
+                }
+                &:last-child {
+                    &::before {
+                        left: -100%;
+                        transition: 1s;
+                        @media screen and (max-width: $mobile) {
+                            left: -100%;
+                        }
+                    }
+                    &.active {
+                        &::before {
+                            left: inherit;
+                            right: 0;
+                            transition: 1s;
+                        }
+                    }
+                }
+                &.active {
+                    color: $primary;
+                    &:hover {
+                        color: $primary;
+                    }
+                }
+                &:hover {
+                    background: transparent;
+                    color: $gray700;
+                }
+            }
+        }
+    }
+    &-form {
+        &__item {
+            @include input;
+            .input-wrap {
+                width: 100%;
+            }
+            input {
+                font-weight: 600;
+                &::placeholder {
+                    font-weight: 500;
+                }
+            }
+            @include textarea;
+            textarea {
+                min-height: 85px;
+            }
+            &_legal {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+        &__address,
+        &__contacts,
+        &__pickup_address {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+    }
+}

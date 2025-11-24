@@ -1,0 +1,599 @@
+@import '_vars.scss';
+$spacing-sizes: (); 
+@for $i from 0 through 60 { // Цикл для генерации размеров от 0 до 120
+  $size: $i * 2;
+  $spacing-sizes: map-merge($spacing-sizes, ('#{$size}': #{$size}px));
+}
+
+// Классы для display
+.d-flex {
+  display: flex;
+}
+.f-row {
+  flex-direction: row;
+}
+.f-row-reverse {
+  flex-direction: row-reverse;
+}
+.f-column {
+  flex-direction: column;
+}
+.f-column-reverse {
+  flex-direction: column-reverse;
+}
+.j-start {
+  justify-content: flex-start;
+}
+.j-center {
+  justify-content: center;
+}
+.j-end {
+  justify-content: flex-end;
+}
+.j-sb {
+  justify-content: space-between;
+}
+.a-start {
+  align-items: flex-start;
+}
+.a-center {
+  align-items: center;
+}
+.a-end {
+  align-items: flex-end;
+}
+.f-wrap {
+  flex-wrap: wrap;
+}
+.flex-1 {
+  flex: 1;
+}
+.flex-none {
+  flex: inherit;
+}
+.d-block {
+  display: block;
+}
+.d-none {
+  display: none;
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @media screen and (#{$query}-width: $width) {
+    .#{$breakpoint}-d-flex {
+      display: flex;
+    }
+    .#{$breakpoint}-f-row {
+      flex-direction: row;
+    }
+    .#{$breakpoint}-f-row-reverse {
+      flex-direction: row-reverse;
+    }
+    .#{$breakpoint}-f-column {
+      flex-direction: column;
+    }
+    .#{$breakpoint}-f-column-reverse {
+      flex-direction: column-reverse;
+    }
+    .#{$breakpoint}-j-start {
+      justify-content: flex-start;
+    }
+    .#{$breakpoint}-j-center {
+      justify-content: center;
+    }
+    .#{$breakpoint}-j-end {
+      justify-content: flex-end;
+    }
+    .#{$breakpoint}-j-sb {
+      justify-content: space-between;
+    }
+    .#{$breakpoint}-a-start {
+      align-items: flex-start;
+    }
+    .#{$breakpoint}-a-center {
+      align-items: center;
+    }
+    .#{$breakpoint}-a-end {
+      align-items: flex-end;
+    }
+    .#{$breakpoint}-f-wrap {
+      flex-wrap: wrap;
+    }
+    .#{$breakpoint}-flex-1 {
+      flex: 1;
+    }
+    .#{$breakpoint}-flex-none {
+      flex: inherit;
+    }
+  }
+}
+.t-center {
+  text-align: center;
+}
+.t-left {
+  text-align: right;
+}
+.t-right {
+  text-align: right;
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @media screen and (#{$query}-width: $width) {
+    .#{$breakpoint}-d-block {
+      display: block;
+    }
+    .#{$breakpoint}-d-none {
+      display: none;
+    }
+    .#{$breakpoint}-t-center {
+      text-align: center;
+    }
+    .#{$breakpoint}-t-left {
+      text-align: left;
+    }
+    .#{$breakpoint}-t-right {
+      text-align: right;
+    }
+  }
+}
+
+// Анимация прелоадера
+.block-preloader {
+  border-radius: 3px;
+  animation: block-preloader 1s infinite;
+}
+@keyframes block-preloader {
+  0% {
+    background: rgba(241, 241, 241, 0.7);
+  }
+  50% {
+    background: rgba(241, 241, 241, 1);
+  }
+  100% {
+    background: rgba(241, 241, 241, 0.7);
+  }
+}
+
+// Классы для overflow
+.overflow {
+  &-x {
+    &-hidden {
+      overflow-x: hidden;
+    }
+  }
+  &-y {
+    &-hidden {
+      overflow-y: hidden;
+    }
+  }
+  &-hidden {
+    overflow: hidden;
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @media screen and (#{$query}-width: $width) {
+    .#{$breakpoint}-overflow-x-hidden {
+      overflow-x: hidden;
+    }
+    .#{$breakpoint}-overflow-y-hidden {
+      overflow-y: hidden;
+    }
+    .#{$breakpoint}-overflow-hidden {
+      overflow: hidden;
+    }
+  }
+}
+
+// Классы для position
+.pos {
+  &-abs {
+    position: absolute;
+  }
+  &-rel {
+    position: relative;
+  }
+  &-fix {
+    position: fixed;
+  }
+  &-sticky {
+    position: sticky;
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @media screen and (#{$query}-width: $width) {
+    .#{$breakpoint}-pos-abs {
+      position: absolute;
+    }
+    .#{$breakpoint}-pos-rel {
+      position: relative;
+    }
+    .#{$breakpoint}-pos-fix {
+      position: fixed;
+    }
+    .#{$breakpoint}-pos-sticky {
+      position: sticky;
+    }
+  }
+}
+
+// Классы для object-fit
+.fit-inside {
+  img {
+    object-fit: scale-down;
+  }
+}
+.fit-cover {
+  img {
+    object-fit: cover;
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @media screen and (#{$query}-width: $width) {
+    .#{$breakpoint}-fit-inside {
+      img {
+        object-fit: scale-down;
+      }
+    }
+    .#{$breakpoint}-fit-cover {
+      img {
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+/*
+*
+* Генерация классов для gap от 2 до 120px
+*
+*/
+@mixin gap($type, $value) {
+  @if $type == 'gap' {
+    gap: $value;
+  } @else if $type == 'col' {
+    column-gap: $value;
+  } @else if $type == 'row' {
+    row-gap: $value;
+  }
+}
+@each $gap, $value in $spacing-sizes {
+  .gap-#{$gap} {
+    @include gap('gap', $value);
+  }
+  .gap-col-#{$gap} {
+    @include gap('col', $value);
+  }
+  .gap-row-#{$gap} {
+    @include gap('row', $value);
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @each $gap, $value in $spacing-sizes {
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-gap-#{$gap} {
+        @include gap('gap', $value);
+      }
+      .#{$breakpoint}-gap-col-#{$gap} {
+        @include gap('col', $value);
+      }
+      .#{$breakpoint}-gap-row-#{$gap} {
+        @include gap('row', $value);
+      }
+    }
+  }
+}
+
+/*
+*
+* Миксины для ширины
+*
+*/
+@for $i from 1 through 10 { // Генерация классов для ширины в %
+  $width-percent: $i * 10%;
+  .w-#{$i}0 {
+    width: $width-percent;
+  }
+  .mw-#{$i}0 {
+    min-width: $width-percent;
+  }
+  .mxw-#{$i}0 {
+    max-width: $width-percent;
+  }
+}
+@each $breakpoint, $width in $breakpoints { // Генерация классов для ширины в %
+  $query: 'max';
+  @for $i from 1 through 10 {
+    $width-percent: $i * 10%;
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-w-#{$i}0 {
+        width: $width-percent;
+      }
+      .#{$breakpoint}-mw-#{$i}0 {
+        min-width: $width-percent;
+      }
+      .#{$breakpoint}-mxw-#{$i}0 {
+        max-width: $width-percent;
+      }
+    }
+  }
+}
+
+@for $i from 1 through 90 { // Генерация классов для ширины от 2 до 180px
+  $width-px: $i * 2;
+  .w-#{$width-px}px {
+    width: #{$width-px}px;
+  }
+  .mw-#{$width-px}px {
+    min-width: #{$width-px}px;
+  }
+  .mxw-#{$width-px}px {
+    max-width: #{$width-px}px;
+  }
+}
+@each $breakpoint, $width in $breakpoints { // Генерация классов для ширины от 2 до 180px
+  $query: 'max';
+  @for $i from 1 through 90 {
+    $width-px: $i * 2;
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-w-#{$width-px}px {
+        width: #{$width-px}px;
+      }
+      .#{$breakpoint}-mw-#{$width-px}px {
+        min-width: #{$width-px}px;
+      }
+      .#{$breakpoint}-mxw-#{$width-px}px {
+        max-width: #{$width-px}px;
+      }
+    }
+  }
+}
+.w-auto { // Класс для авто ширины
+  width: auto;
+}
+.w-maxc { // Класс для максимальной ширины контента
+  width: max-content;
+}
+.w-minc { // Класс для минимальной ширины контента
+  width: min-content;
+}
+
+
+/*
+*
+* Миксины для высоты
+*
+*/
+@for $i from 1 through 10 { // Генерация классов для высоты от 10% до 100%
+  $height-percent: $i * 10%;
+  .h-#{$i}0 {
+    height: $height-percent;
+  }
+}
+@each $breakpoint, $width in $breakpoints { // Генерация классов для высоты от 10% до 100%
+  $query: 'max';
+  @for $i from 1 through 10 {
+    $height-percent: $i * 10%;
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-h-#{$i}0 {
+        height: $height-percent;
+      }
+    }
+  }
+}
+@for $i from 1 through 70 { // Генерация классов для высоты от 2 до 140px
+  $height-px: $i * 2;
+  .h-#{$height-px}px {
+    height: #{$height-px}px;
+  }
+}
+@each $breakpoint, $width in $breakpoints { // Генерация классов для высоты от 2 до 140px
+  $query: 'max';
+  @for $i from 1 through 70 {
+    $height-px: $i * 2;
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-h-#{$height-px}px {
+        height: #{$height-px}px;
+      }
+    }
+  }
+}
+.h-1px {
+  height: 1px;
+}
+.h-auto { // Класс для авто высоты
+  height: auto;
+}
+.h-inh {
+  height: inherit;
+}
+
+
+/*
+*
+* Миксины для внутренних, внешних отступов и позиционирования
+*
+*/
+// margin
+@mixin margin($direction, $value) {
+  @if $direction == 'top' {
+    margin-top: $value;
+  } @else if $direction == 'right' {
+    margin-right: $value;
+  } @else if $direction == 'bottom' {
+    margin-bottom: $value;
+  } @else if $direction == 'left' {
+    margin-left: $value;
+  } @else {
+    margin: $value;
+  }
+}
+@each $size, $value in $spacing-sizes { // Создаем классы для всех вариаций внешних отступов
+  .m-#{$size} {
+    @include margin(all, $value);
+  }
+  .mt-#{$size} {
+    @include margin(top, $value);
+  }
+  .mr-#{$size} {
+    @include margin(right, $value);
+  }
+  .mb-#{$size} {
+    @include margin(bottom, $value);
+  }
+  .ml-#{$size} {
+    @include margin(left, $value);
+  }
+}
+@each $breakpoint, $width in $breakpoints { // Создаем классы для всех вариаций внешних отступов
+  @each $size, $value in $spacing-sizes {
+    $query: 'max';
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-m-#{$size} {
+        @include margin(all, $value);
+      }
+      .#{$breakpoint}-mt-#{$size} {
+        @include margin(top, $value);
+      }
+      .#{$breakpoint}-mr-#{$size} {
+        @include margin(right, $value);
+      }
+      .#{$breakpoint}-mb-#{$size} {
+        @include margin(bottom, $value);
+      }
+      .#{$breakpoint}-ml-#{$size} {
+        @include margin(left, $value);
+      }
+    }
+  }
+}
+.m-auto {
+  margin: auto;
+}
+
+// padding
+@mixin padding($direction, $value) {
+  @if $direction == 'top' {
+    padding-top: $value;
+  } @else if $direction == 'right' {
+    padding-right: $value;
+  } @else if $direction == 'bottom' {
+    padding-bottom: $value;
+  } @else if $direction == 'left' {
+    padding-left: $value;
+  } @else {
+    padding: $value;
+  }
+}
+@each $size, $value in $spacing-sizes { // Создаем краткие классы для всех вариаций внутренних отступов
+  .p-#{$size} {
+    @include padding(all, $value);
+  }
+  .pt-#{$size} {
+    @include padding(top, $value);
+  }
+  .pr-#{$size} {
+    @include padding(right, $value);
+  }
+  .pb-#{$size} {
+    @include padding(bottom, $value);
+  }
+  .pl-#{$size} {
+    @include padding(left, $value);
+  }
+}
+// Классы медиа-запросов
+@each $breakpoint, $width in $breakpoints {
+  @each $size, $value in $spacing-sizes {
+    $query: 'max';
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-p-#{$size} {
+        @include padding(all, $value);
+      }
+      .#{$breakpoint}-pt-#{$size} {
+        @include padding(top, $value);
+      }
+      .#{$breakpoint}-pr-#{$size} {
+        @include padding(right, $value);
+      }
+      .#{$breakpoint}-pb-#{$size} {
+        @include padding(bottom, $value);
+      }
+      .#{$breakpoint}-pl-#{$size} {
+        @include padding(left, $value);
+      }
+    }
+  }
+}
+
+// Позиционирование
+@mixin position($direction, $value) {
+  @if $direction == 'top' {
+    top: $value;
+  } @else if $direction == 'right' {
+    right: $value;
+  } @else if $direction == 'bottom' {
+    bottom: $value;
+  } @else if $direction == 'left' {
+    left: $value;
+  }
+}
+@each $size, $value in $spacing-sizes {
+  .t-#{$size} {
+    @include position(top, $value);
+  }
+  .r-#{$size} {
+    @include position(right, $value);
+  }
+  .b-#{$size} {
+    @include position(bottom, $value);
+  }
+  .l-#{$size} {
+    @include position(left, $value);
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  @each $size, $value in $spacing-sizes {
+    $query: 'max';
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-t-#{$size} {
+        @include position(top, $value);
+      }
+      .#{$breakpoint}-r-#{$size} {
+        @include position(right, $value);
+      }
+      .#{$breakpoint}-b-#{$size} {
+        @include position(bottom, $value);
+      }
+      .#{$breakpoint}-l-#{$size} {
+        @include position(left, $value);
+      }
+    }
+  }
+}
+
+/*
+*
+* Генерация классов для border-radius от 0 до 100px
+*
+*/
+@for $i from 0 through 50 {
+  $border-radius: $i * 2;
+  .border-radius-#{$border-radius} {
+    border-radius: #{$border-radius}px;
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @for $i from 0 through 50 {
+    $border-radius: $i * 2;
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-border-radius-#{$border-radius} {
+        border-radius: #{$border-radius}px;
+      }
+    }
+  }
+}

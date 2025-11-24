@@ -1,0 +1,153 @@
+@import '_vars.scss';
+
+%buttonGeneral {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    background: $primary;
+    color: $gray200;
+    text-decoration: none;
+    border: none;
+    transition: $animation-fast;
+    &:hover {
+        cursor: pointer;
+        background: $gray400;
+        color: $gray900;
+        transition: $animation-fast;
+    }
+    &:disabled {
+        background-color: $gray400;
+        color: $gray900;
+        opacity: .7;
+        cursor: default;
+    }
+}
+%buttonIconGeneral {
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+@mixin buttonL {
+    @extend %buttonGeneral;
+    height: 52px;
+    padding: 14px 32px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 150%;
+    border-radius: 12px;
+}
+@mixin buttonM {
+    @extend %buttonGeneral;
+    height: 48px;
+    padding: 12px 24px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 150%;
+    border-radius: 12px;
+}
+@mixin buttonS {
+    @extend %buttonGeneral;
+    height: 40px;
+    padding: 10px 20px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 143%;
+    border-radius: 10px;
+}
+@mixin buttonIconL {
+    gap: 20px;
+    @extend %buttonIconGeneral;
+}
+@mixin buttonIconM {
+    gap: 15px;
+    @extend %buttonIconGeneral;
+}
+@mixin buttonIconS {
+    gap: 10px;
+    @extend %buttonIconGeneral;
+}
+
+
+// Генерация классов для кнопок
+// Определяем переменные для всех вариаций кнопок
+$button-sizes: (
+  'l': (height: 52px, padding: 14px 32px, font-weight: 500, font-size: 16px, line-height: 150%, border-radius: 12px),
+  'm': (height: 48px, padding: 12px 24px, font-weight: 500, font-size: 16px, line-height: 150%, border-radius: 12px),
+  's': (height: 40px, padding: 10px 20px, font-weight: 500, font-size: 14px, line-height: 143%, border-radius: 10px),
+);
+
+// Создаем миксин с именем button
+@mixin button($size) {
+  height: map-get(map-get($button-sizes, $size), height);
+  padding: map-get(map-get($button-sizes, $size), padding);
+  font-weight: map-get(map-get($button-sizes, $size), font-weight);
+  font-size: map-get(map-get($button-sizes, $size), font-size);
+  line-height: map-get(map-get($button-sizes, $size), line-height);
+  border-radius: map-get(map-get($button-sizes, $size), border-radius);
+}
+
+// Создаем классы для всех вариаций кнопок
+@each $size, $value in $button-sizes {
+  .button-#{$size} {
+    @extend %buttonGeneral;
+    @include button(#{$size});
+  }
+}
+
+// Генерация класса для кнопоки с иконкой
+// Определяем переменные для всех вариаций кнопок
+$button-icon-sizes: (
+  'l': (gap: 20px, padding: 12px 30px),
+  'm': (gap: 15px, padding: 10px 22px),
+  's': (gap: 10px, padding: 8px 12px),
+);
+
+// Создаем миксин с именем button
+@mixin buttonIcon($size) {
+  gap: map-get(map-get($button-icon-sizes, $size), gap);
+  padding: map-get(map-get($button-icon-sizes, $size), padding);
+}
+
+// Создаем классы для всех вариаций кнопок
+@each $size, $value in $button-icon-sizes {
+  .button-icon-#{$size} {
+    @extend %buttonIconGeneral;
+    @include buttonIcon(#{$size});
+  }
+}
+
+// Генерация класса для border для кнопок
+// Определяем переменные для всех вариаций border
+$button-border-sizes: (
+  'none': (border-width: 0),
+  '1': (border-width: 1px),
+  '2': (border-width: 2px),
+  '3': (border-width: 3px),
+);
+
+// Создаем миксин с именем buttonBorder
+@mixin buttonBorder($size) {
+    border-width: map-get(map-get($button-border-sizes, $size), border-width);
+}
+
+// Создаем классы для всех вариаций border
+@each $size, $value in $button-border-sizes {
+  .button-border-#{$size} {
+    @include buttonBorder(#{$size});
+    border-style: solid;
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @each $size, $value in $button-border-sizes {
+    @media screen and (#{$query}-width: $width) {
+      .#{$breakpoint}-button-border-#{$size} {
+        @include buttonBorder(#{$size});
+        border-style: solid;
+      }
+    }
+  }
+}

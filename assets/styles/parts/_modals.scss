@@ -1,0 +1,53 @@
+.popup {
+    padding: 40px 40px 20px;
+    width: 100%;
+    border-radius: 30px;
+    position: relative;
+    .is-close {
+        position: absolute;
+        right: 0;
+        top: 0;
+        background: transparent;
+        border: none;
+        padding: 0;
+        height: 32px;
+        width: 32px;
+        right: -32px!important;
+        top: -32px !important;
+        transition: $animation-fast;
+        color: $gray200;
+        cursor: pointer;
+        &:hover {
+            color: $primary;
+        }
+    }
+    &-content {
+        form {
+            .popup-content__fields {
+                @include input;
+                input {
+                    outline: none !important;
+                }
+                iframe {
+                    width: 100% !important;
+                }
+            }
+        }
+    }
+}
+.fixed {
+    &-minicart {
+        box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.16);
+        &__wrap {
+            z-index: 100;
+        }
+        &__counter {
+            top: -4px;
+            right: -4px;
+            height: 25px;
+            min-width: 25px;
+            padding: 4px;
+            line-height: 1;
+        }
+    }
+}

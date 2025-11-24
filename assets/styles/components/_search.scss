@@ -1,0 +1,342 @@
+.search {
+    &-wrap {
+        position: absolute;
+        top: auto;
+        width: 100%;
+        margin-top: -56px;
+        max-width: 676px;
+        z-index: 110;
+        transition: $animation-slow;
+
+        @media screen and (max-width: $mobile) {
+            padding: 0 20px;
+        }
+
+        .search-popup__results {
+            @media screen and (max-width: $mobile) {
+                border-radius: 0;
+                height: calc(100cqh - 155px);
+                overflow-y: scroll;
+            }
+        }
+
+        &.active {
+            max-width: 1086px;
+            margin-top: 0;
+            z-index: 400;
+            transition: $animation-slow;
+            transition-delay: 0s;
+
+            @media screen and (max-width: $laptopS) {
+                max-width: 900px;
+            }
+
+            @media screen and (max-width: $tabletS) {
+                max-width: 700px;
+            }
+
+            @media screen and (max-width: $mobile) {
+                padding: 0;
+                margin-top: -120px;
+                height: 100%;
+                background: $gray200;
+            }
+
+            .search-input__icon {
+                @media screen and (max-width: $mobile) {
+                    left: 21px;
+                }
+            }
+
+            .search-input__wrap {
+                transition-delay: 0s;
+                @media screen and (max-width: $mobile) {
+                    border: none;
+                    border-bottom: 1px solid $gray500;
+                    border-radius: 0;
+
+                    input {
+                        padding: 14px 14px 14px 60px;
+
+                        &.filled {
+                            padding: 14px 35px 14px 60px;
+                        }
+                    }
+                }
+            }
+
+            .search-input__submit {
+                @media screen and (max-width: $mobile) {
+                    padding: 10px;
+                    @include szBodyM;
+                }
+            }
+
+            .search-popup__wrap {
+                height: 100%;
+                max-height: 624px;
+                opacity: 1;
+                transition: $animation-slow;
+                transition-delay: .45s;
+
+                .search-popup__results {
+                    .search-popup__results_column,
+                    .search-popup__results_empty {
+                        opacity: 1;
+                        transition: $animation-slow;
+                        transition-delay: .45s;
+                    }
+                }
+                .search-popup__contacts {
+                    span,
+                    p {
+                        opacity: 1;
+                        transition: $animation-slow;
+                        transition-delay: .45s;
+                    }
+                }
+
+                @media screen and (max-width: $mobile) {
+                    max-height: 100cqh;
+                }
+            }
+        }
+    }
+
+    &-input {
+        &__wrap {
+            border: 2px solid $gray500;
+            padding: 2px;
+            width: 100%;
+            z-index: 20;
+            transition: $animation-slow;
+            transition-delay: .45s;
+
+            input {
+                width: 100%;
+                padding: 15px 15px 15px 56px;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 1;
+                color: $gray900;
+                border: none;
+                border-radius: 4px;
+                transition: $animation-fast;
+
+                &.filled {
+                    padding: 15px 30px 15px 56px;
+
+                    @media screen and (max-width: $mobile) {
+                        padding: 15px 35px;
+                    }
+                }
+
+                &::placeholder {
+                    color: rgba($gray900, .4);
+                    transition: $animation-fast;
+                }
+
+                @media screen and (max-width: $mobile) {
+                    padding: 15px 5px 15px 35px;
+                    font-size: 12px;
+                }
+            }
+
+            &.focus {
+                border: 2px solid $primary;
+            }
+
+            // Заполненное
+            &.search-filled {
+
+                .search-input__clear,
+                .search-input__submit {
+                    opacity: 1;
+                    transition: $animation-fast;
+                }
+            }
+        }
+
+        &__icon {
+            position: absolute;
+            left: 17px;
+            pointer-events: none;
+            @media screen and (max-width: $mobile) {
+                left: 10px;
+            }
+        }
+
+        &__control {
+            z-index: -1;
+
+            &.active {
+                z-index: 1;
+                transition: $animation-fast;
+            }
+        }
+
+        &__city {
+            margin-right: 10px;
+            transition: $animation-fast;
+
+            .select-wrap {
+                &.active {
+                    .select-button {
+                        border-radius: 11px 11px 0 0 !important;
+                    }
+                }
+
+                .select-button {
+                    border-radius: 8px !important;
+                }
+            }
+
+            &.disabled {
+                display: none;
+                z-index: -1;
+                opacity: 0;
+                transition: $animation-fast;
+            }
+        }
+
+        &__clear {
+            opacity: 0;
+            visibility: hidden;
+            height: 24px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: rgba($gray900, .2);
+            transition: $animation-fast;
+
+            @media screen and (max-width: $mobile) {
+                height: 18px;
+            }
+
+            &.active {
+                opacity: 1;
+                visibility: visible;
+                transition: $animation-fast;
+            }
+
+            &:hover {
+                cursor: pointer;
+                color: $primary;
+                transition: $animation-fast;
+            }
+        }
+
+        &__submit {
+            height: auto;
+            opacity: 0;
+            visibility: hidden;
+            padding: 14px 29px;
+            font-size: 20px;
+            line-height: 1;
+            transition: $animation-fast;
+
+            &.active {
+                opacity: 1;
+                visibility: visible;
+                transition: $animation-fast;
+            }
+        }
+    }
+
+    &-popup {
+        &__wrap {
+            width: 100%;
+            height: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: $animation-slow;
+            transition-delay: 0s;
+            opacity: 0;
+
+            .search-popup__results {
+                .search-popup__results_column,
+                .search-popup__results_empty {
+                    opacity: 0;
+                    transition: 0s;
+                    transition-delay: 0s;
+                }
+            }
+            .search-popup__contacts {
+                span,
+                p {
+                    opacity: 0;
+                    transition: 0s;
+                    transition-delay: 0s;
+                }
+            }
+
+            * {
+                outline: none !important;
+            }
+        }
+
+        &__results {
+            border-radius: 10px 10px 0 0;
+            height: 543px;
+
+            &_categories,
+            &_products {
+                &_wrap {
+                    height: 100%;
+                    overflow-y: hidden;
+                }
+            }
+        }
+
+        &__contacts {
+            border-radius: 0 0 10px 10px;
+            border-top: 1px solid $gray500;
+        }
+    }
+
+    &-history {
+        &__item {
+            &:hover {
+                cursor: pointer;
+
+                * {
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    &-looking {
+        &__item {
+            &:hover {
+                cursor: pointer;
+
+                * {
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    &-products {
+        &__item {
+            &:hover {
+                .search-products__item_name {
+                    color: $primary;
+                }
+            }
+        }
+    }
+
+    &-categories,
+    &-products {
+        &__item {
+            &_image {
+                img {
+                    object-fit: scale-down;
+                    mix-blend-mode: multiply;
+                }
+            }
+        }
+    }
+}

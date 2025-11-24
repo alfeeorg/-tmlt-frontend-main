@@ -1,0 +1,165 @@
+%staticContentChildWidth {
+    width: 100%;
+    max-width: 704px;
+}
+.static {
+    &-content {
+        &__wrap {
+            @media screen and (max-width: $mobile) {
+                padding-top: 12px;
+                padding-bottom: 40px;
+            }
+        }
+        h2 {
+            @extend %commonContentChildWidth;
+            margin: 30px 0;
+            @include szTitleH2;
+            font-weight: 500;
+            line-height: 160%;
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        h3 {
+            @include szTitleH3;
+        }
+        h4 {
+            @include szTitleH4;
+        }
+        h5 {
+            @include szTitleH5;
+        }
+        h3, h4,
+        h5, h6 {
+            @extend %commonContentChildWidth;
+            line-height: 160%;
+            margin: 24px 0;
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        p {
+            @extend %commonContentChildWidth;
+            margin: 12px 0;
+            @include szBodyM;
+            line-height: 160%;
+            color: rgba($gray900, .8);
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        a {
+            cursor: pointer;
+            color: $primary;
+            transition: $animation-fast;
+            &:hover {
+                color: $gray900;
+                transition: $animation-fast;
+            }
+        }
+        b,
+        strong {
+            font-weight: 600;
+            color: $gray900;
+        }
+        ul,
+        ol {
+            @extend %commonContentChildWidth;
+            padding: 0 0 0 14px;
+            margin: 12px 0;
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+            li {
+                @include szBodyM;
+                color: rgba($gray900, .8);
+                margin: 6px 0;
+                &:first-child {
+                    margin-top: 0;
+                }
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+        figure {
+            @extend %commonContentChildWidth;
+            margin: 24px 0;
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        img {
+            height: auto;
+            width: auto;
+            max-width: 100%;
+            object-fit: scale-down;
+            mix-blend-mode: multiply;
+        }
+        iframe {
+            width: 100%;
+            max-width: 100%;
+            margin: 12px 0;
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        .filament-tiptap-grid-builder {
+            @extend %commonContentChildWidth;
+            display: grid;
+            margin: 24px 0;
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+            @media screen and (max-width: $mobile) {
+                grid-template-columns: repeat(1, 1fr) !important;
+            }
+        }
+        table {
+            @extend %commonContentChildWidth;
+            border-collapse: collapse;
+            margin: 12px 0;
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+            @media screen and (max-width: $mobile) {
+                overflow-x: scroll;
+            }
+            tr {
+                td,
+                th {
+                    padding: 10px;
+                    border: 1px solid $gray600;
+                    vertical-align: top;
+                    * {
+                        text-align: left;
+                    }
+                }
+            }
+        }
+    }
+}

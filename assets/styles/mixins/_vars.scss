@@ -1,0 +1,75 @@
+// Цвета
+:root {
+    --black: #000000;
+    --black2: #011747;
+    --yellow: #FADF70;
+    --green: #1AD65A;
+    --loadmore: #ECEDEF;
+    --primary: #006BE8;
+    --primary-secondary: #E5F0FD;
+    --primary-hover: #0056D3;
+    
+    --gray900: #081B2E;
+    --gray800: #394958;
+    --gray700: #8A939C;
+    --gray600: #B3BCC5;
+    --gray500: #EBEDF1;
+    --gray400: #F6F7F9;
+    --gray300: #F9FAFB;
+    --gray200: #FFFFFF;
+    
+    --error1: #FAE9E9;
+    --error2: rgba(255, 16, 1, 0.1);
+    --error3: #FF4D00;
+}
+
+$black: #000000 !default;
+$black2: #011747 !default;
+$yellow: #FADF70 !default;
+$green: #1AD65A !default;
+$loadmore: #ECEDEF !default;
+$primary: #006BE8 !default;
+$primary-secondary: #E5F0FD !default;
+$primary-hover: #0056D3 !default;
+
+$gray900: #081B2E !default;
+$gray800: #394958 !default;
+$gray700: #8A939C !default;
+$gray600: #B3BCC5 !default;
+$gray550: #ECEDEF !default;
+$gray500: #EBEDF1 !default;
+$gray400: #F6F7F9 !default;
+$gray300: #F9FAFB !default;
+$gray200: #FFFFFF !default;
+
+$error1: #FAE9E9 !default;
+$error2: rgba(255, 16, 1, 0.1) !default;
+$error3: #FF4D00 !default;
+
+// Анимации - transition
+$animation-fast: all .15s cubic-bezier(.7, 0, .3, 1);
+$animation-smooth: all .30s cubic-bezier(.7, 0, .3, 1);
+$animation-slow: all .45s cubic-bezier(.7, 0, .3, 1);
+
+$section-padding: clamp(5em, 21vh, 12em);
+$container-padding: clamp(2.5em, 8vw, 8em);
+$gap-padding: clamp(1.5em, 4vw, 2.5em);
+
+// Точки адаптива - breakpoints
+$mobile: 600px !default; // Телефоны
+$tabletS: 768px !default; // Планшеты
+$tabletL: 991px !default; // Планшеты
+$laptopS: 1024px !default; // Ноутбуки
+$laptopM: 1280px !default; // Ноутбуки
+$laptopL: 1366px !default; // Ноутбуки
+$laptopXL: 1440px !default; // Ноутбуки
+
+$breakpoints: (
+  'lapXL': $laptopXL,   // Ноутбуки
+  'lapL': $laptopL,     // Ноутбуки
+  'lapM': $laptopM,     // Ноутбуки
+  'lapS': $laptopS,     // Ноутбуки
+  'tabL': $tabletL,     // Планшеты
+  'tabS': $tabletS,     // Планшеты
+  'mob': $mobile        // Телефоны
+);

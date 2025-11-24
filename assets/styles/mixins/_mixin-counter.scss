@@ -1,0 +1,40 @@
+.custom-counter {
+    padding: 10px 12px;
+    width: max-content;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    &__minus,
+    &__plus {
+        padding: 0;
+        height: 16px;
+        width: 16px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        &:hover {
+            color: $primary;
+        }
+        &:disabled {
+            color: rgba($gray900, .2);
+        }
+    }
+    input[type="number"] {
+        padding: 0;
+        height: 20px;
+        background: transparent;
+        border: none;
+        text-align: center;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1;
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    }
+    &__error {
+        background: $error1;
+    }
+}

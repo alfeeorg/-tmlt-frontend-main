@@ -1,0 +1,91 @@
+.custom-checkbox {
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+    &__wrap {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+    &+label {
+        display: inline-flex;
+        align-items: center;
+        user-select: none;
+        cursor: pointer;
+        span {
+            margin-top: 1px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        &::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            flex-grow: 0;
+            background: $gray200;
+            border: 2px solid #E1E3E7;
+            border-radius: 4px;
+            background-repeat: no-repeat;
+            background-position: 2px 3px;
+            background-size: 75%;
+            box-sizing: content-box;
+        }
+    }
+    &:checked {
+        &+label {
+            &::before {
+                border-color: $primary;
+                background-color:  $primary;
+                background-image: url("data:image/svg+xml,%0A%3Csvg width='8' height='6' viewBox='0 0 8 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L3 5L7 1' stroke='%23F9FAFB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+            }
+        }
+    }
+    /* стили при наведении курсора на checkbox */
+    &:not(:disabled):not(:checked) {
+        &+label {
+            &:hover {
+                &::before {
+                    border-color: rgba(0, 107, 232, .4);
+                }
+            }
+        }
+    }
+    /* стили для активного состояния чекбокса (при нажатии на него) */
+    &:not(:disabled) {
+        &:active {
+            &+label {
+                &::before {
+                    
+                }
+            }
+        }
+    }
+    /* стили для чекбокса, находящегося в фокусе */
+    &:focus {
+        &+label {
+            &::before {
+                
+            }
+        }
+        /* стили для чекбокса, находящегося в фокусе и не находящегося в состоянии checked */
+        &:not(:checked) {
+            &+label {
+                &::before {
+                    
+                }
+            }
+        }
+    }
+    /* стили для чекбокса, находящегося в состоянии disabled */
+    &:disabled {
+        &+label {
+            &::before {
+                opacity: .6;
+            }
+        }
+    }
+}

@@ -1,0 +1,282 @@
+@mixin input {
+    width: 100%;
+    max-width: 100%;
+    label:not(.upload-label) {
+        position: absolute;
+        left: 24px;
+        top: 0;
+        padding: 20px 0 0;
+        @include szBodyS;
+        color: $gray700;
+        opacity: 0;
+        z-index: -1;
+        transition: $animation-fast;
+        &.active {
+            padding: 0;
+            top: 8px;
+            opacity: 1;
+            z-index: 1;
+            transition: $animation-fast;
+        }
+    }
+    input {
+        width: 100%;
+        height: 52px;
+        padding: 16px 24px;
+        background: $gray200;
+        border: 1px solid $gray600;
+        border-radius: 12px;
+        @include szBodyM;
+        color: $gray900;
+        transition: $animation-fast;
+        &::placeholder {
+            color: $gray700;
+            transition: $animation-fast;
+        }
+        // Disabled
+        &:disabled {
+            background: $gray200;
+            opacity: 0.6;
+            border: 1px solid $gray500;
+            color: $gray900;
+            &::placeholder {
+                color: $gray700;
+            }
+            cursor: default;
+        }
+        // Фокус
+        &:focus,
+        &:focus-within {
+            padding: 24px 24px 8px;
+            background: $gray400;
+            border: 1px solid $gray400;
+            color: $gray900;
+            transition: $animation-fast;
+            &:focus,
+            &:focus-within{
+                border: 1px solid $gray400;
+                transition: $animation-fast;
+            }
+            &:hover:not(:disabled) {
+                border: 1px solid $gray400;
+            }
+            &::placeholder {
+                opacity: 0;
+                transition: $animation-fast;
+            }
+            
+        }
+        &:hover:not(:disabled) {
+            border: 1px solid $gray700;
+            border-radius: 12px;
+            transition: $animation-fast;
+        }
+    }
+    input[type="number"] {
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    }
+    input[type="date"]::-webkit-inner-spin-button,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        display: none;
+        -webkit-appearance: none;
+    }
+    .input {
+        // Обёртка
+        &-wrap {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        // Для поля с адресом
+        &-request {
+            &__results {
+                display: none;
+                &.active {
+                    display: block;
+                }
+            }
+        }
+        // Ошибка
+        &-error {
+            input {
+                border: 1px solid $error1;
+                background: $error1;
+                &:hover:not(:disabled) {
+                    border: 1px solid $error1;
+                }
+            }
+            label {
+                color: $error3;
+            }
+        }
+        // Заполненное
+        &-filled {
+            input {
+                padding: 24px 24px 8px;
+                background: $gray400;
+                border: 1px solid $gray400;
+                color: $gray900;
+                transition: $animation-fast;
+                &:focus,
+                &:focus-within{
+                    border: 1px solid $gray400;
+                    transition: $animation-fast;
+                }
+                &:hover:not(:disabled) {
+                    border: 1px solid $gray400;
+                }
+            }
+            // Ошибка
+            &.input-error {
+                input {
+                    background: $error2;
+                }
+                label {
+                    color: $error3;
+                }
+            }
+        }
+    }
+}
+
+@mixin textarea {
+    width: 100%;
+    max-width: 100%;
+    label:not(.upload-label) {
+        position: absolute;
+        left: 24px;
+        top: 0;
+        padding: 16px 0 0;
+        @include szBodyS;
+        color: $gray700;
+        opacity: 0;
+        z-index: -1;
+        transition: $animation-fast;
+        &.active {
+            padding: 0;
+            top: 8px;
+            opacity: 1;
+            z-index: 1;
+            transition: $animation-fast;
+        }
+    }
+    textarea {
+        width: 100%;
+        padding: 16px 24px;
+        background: $gray200;
+        border: 1px solid $gray600;
+        border-radius: 12px;
+        @include szBodyM;
+        resize: none;
+        color: $gray900;
+        transition: $animation-fast;
+        &::placeholder {
+            color: $gray700;
+            transition: $animation-fast;
+        }
+        // Disabled
+        &:disabled {
+            background: $gray200;
+            opacity: 0.6;
+            border: 1px solid $gray500;
+            color: $gray900;
+            &::placeholder {
+                color: $gray700;
+            }
+            cursor: default;
+        }
+        // Фокус
+        &:focus,
+        &:focus-within {
+            padding: 28px 24px 8px;
+            background: $gray400;
+            border: 1px solid $gray400;
+            color: $gray900;
+            transition: $animation-fast;
+            &:focus,
+            &:focus-within{
+                border: 1px solid $gray400;
+                transition: $animation-fast;
+            }
+            &:hover:not(:disabled) {
+                border: 1px solid $gray400;
+            }
+            &::placeholder {
+                opacity: 0;
+                transition: $animation-fast;
+            }
+        }
+        &:hover:not(:disabled) {
+            border: 1px solid $gray700;
+            border-radius: 12px;
+            transition: $animation-fast;
+        }
+    }
+    .textarea {
+        // Обёртка
+        &-wrap {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        // Ошибка
+        &-error {
+            textarea {
+                border: 1px solid $error1;
+                background: $error1;
+                &:hover:not(:disabled) {
+                    border: 1px solid $error1;
+                }
+            }
+        }
+        // Заполненное
+        &-filled {
+            textarea {
+                padding: 28px 24px 8px;
+                background: $gray400;
+                border: 1px solid $gray400;
+                color: $gray900;
+                transition: $animation-fast;
+                &:focus,
+                &:focus-within{
+                    border: 1px solid $gray400;
+                    transition: $animation-fast;
+                }
+                &:hover:not(:disabled) {
+                    border: 1px solid $gray400;
+                }
+            }
+            // Ошибка
+            &.textarea-error {
+                textarea {
+                    background: $error2;
+                }
+                label {
+                    color: $error3;
+                }
+            }
+        }
+    }
+}
+
+.custom {
+    &-checkbox {
+        &__wrap {
+            &.checkbox-error {
+                label {
+                    &:before {
+                        border-color: $error3;
+                    }
+                }
+                p,
+                span {
+                    color: $error3;
+                }
+            }
+        }
+    }
+}

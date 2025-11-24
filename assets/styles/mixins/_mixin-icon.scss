@@ -1,0 +1,38 @@
+// Генерация классов для размеров иконок
+// Определяем переменные для всех вариаций размеров иконок
+$icon-sizes: (
+    'auto': (width: auto, height: auto),
+    '12': (width: 12px, height: 12px),
+    '14': (width: 14px, height: 14px),
+    '16': (width: 16px, height: 16px),
+    '18': (width: 18px, height: 18px),
+    '20': (width: 20px, height: 20px),
+    '22': (width: 22px, height: 22px),
+    '24': (width: 24px, height: 24px),
+    '32': (width: 32px, height: 32px),
+);
+// Создаем миксин с именем gap
+@mixin icon($size) {
+  width: map-get(map-get($icon-sizes, $size), width);
+  height: map-get(map-get($icon-sizes, $size), height);
+}
+// Создаем классы для всех вариаций gap
+@each $size, $value in $icon-sizes {
+  .icon-#{$size} {
+    svg {
+        @include icon(#{$size});
+    }
+  }
+}
+@each $breakpoint, $width in $breakpoints {
+  $query: 'max';
+  @media screen and (#{$query}-width: $width) {
+    @each $size, $value in $icon-sizes {
+      .#{$breakpoint}-icon-#{$size} {
+        svg {
+          @include icon(#{$size});
+        }
+      }
+    }
+  }
+}

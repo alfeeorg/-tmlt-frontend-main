@@ -1,0 +1,32 @@
+.thankyou {
+    &-wrap {
+        @media screen and (max-width: $tabletS) {
+            .container {
+                padding: 0;
+            }
+        }
+    }
+    &-info {
+        width: 100%;
+    }
+    &-requisites {
+        width: 100%;
+        max-width: 500px;
+        @media screen and (max-width: $tabletS) {
+            max-width: 100%;
+            padding: 24px;
+            background: $gray200;
+            border-radius: 24px;
+        }
+    }
+    &-products {
+        &__item {
+            &_image {
+                filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.16));
+                img {
+                    mix-blend-mode: multiply;
+                }
+            }
+        }
+    }
+}

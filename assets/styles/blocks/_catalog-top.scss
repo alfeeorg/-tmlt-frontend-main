@@ -1,0 +1,28 @@
+.catalog {
+    &-top {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 20px;
+        @media screen and (max-width: $mobile) {
+            grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+            gap: 12px;
+        }
+        &__wrap {
+            @media screen and (max-width: $mobile) {
+                .container {
+                    padding: 0;
+                }
+            }
+        }
+        .catalog-item {
+            &:hover {
+                .catalog-item__header {
+                    box-shadow: none;
+                }
+            }
+        }
+        .catalog-item__content {
+            display: none;
+        }
+    }
+}

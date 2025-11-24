@@ -1,0 +1,11 @@
+*
+!.gitignore
+!sitemap-style.xsl
+!sitemap-style-index.xsl
+!city.csv
+!favicon.svg
+!favicon.ico
+!form-decor.svg
+!sprite.svg
+!tmlt-logo.png
+!tmlt-plug.png
